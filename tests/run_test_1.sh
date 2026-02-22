@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 #
 # This is the script for testing 
 #
@@ -23,7 +23,7 @@ CHECK_SCRIPT='laplace-minimax_1.check'
 LOG_FILE='/tmp/laplace-minimax_1.log'
 TEST_PROG='./test_laplace_1'
 
-set -eu
+set -eu -o pipefail
 
 #######################################################################
 # run the test
