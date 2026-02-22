@@ -19,9 +19,9 @@ else
    CHECK_SHELL='/bin/sh'
 fi
 
-CHECK_SCRIPT='laplace-minimax.check'
-LOG_FILE='/tmp/laplace-minimax.log'
-TEST_PROG='./test_laplace'
+CHECK_SCRIPT='laplace-minimax_1.check'
+LOG_FILE='/tmp/laplace-minimax_1.log'
+TEST_PROG='./test_laplace_1'
 
 #######################################################################
 # run the test
