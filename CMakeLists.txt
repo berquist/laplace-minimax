@@ -68,7 +68,7 @@ install(FILES ${DATA} DESTINATION data)
 set(ENV{LAPLACE_ROOT} ${CMAKE_INSTALL_PREFIX})
 
 # test source files
-set(TEST_SOURCES ${PROJECT_SOURCE_DIR}/src/test_laplace.F90)
+set(TEST_SOURCES ${PROJECT_SOURCE_DIR}/tests/test_laplace.F90)
 
 # creates test suite
 add_executable(test_laplace ${TEST_SOURCES})
