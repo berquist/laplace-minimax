@@ -23,17 +23,14 @@ CHECK_SCRIPT='laplace-minimax_1.check'
 LOG_FILE='/tmp/laplace-minimax_1.log'
 TEST_PROG='./test_laplace_1'
 
+set -eu
+
 #######################################################################
 # run the test
 #######################################################################
-if [ -x "${TEST_PROG}"  ]; then
  echo "\nTest convergence of the mimimax algorithm ...\n"
 # ${TEST_PROG} > ${LOG_FILE}
  ${TEST_PROG} | tee ${LOG_FILE}
-else
- echo "Cannot find test executable!"
- exit 1
-fi
 
 #######################################################################
 #  CHECK SCRIPT
@@ -193,11 +190,4 @@ ${CHECK_SHELL} ${CHECK_SCRIPT} ${LOG_FILE}
 # clean up
 #######################################################################
 
-if [ -x /bin/rm ]; then
  /bin/rm -f ${CHECK_SCRIPT} ${LOG_FILE}
-else
- echo "/bin/rm not available?"
- exit 3
-fi
-
-
