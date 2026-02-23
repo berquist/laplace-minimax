@@ -11,13 +11,6 @@
 # For the .check file ksh or bash is preferred, otherwise use sh
 # (and hope it is not the old Bourne shell, which will not work)
 #
-if [ -x /bin/ksh ]; then
-    CHECK_SHELL='/bin/ksh'
-elif [ -x /bin/bash ]; then
-    CHECK_SHELL='/bin/bash'
-else
-    CHECK_SHELL='/bin/sh'
-fi
 
 CHECK_SCRIPT='laplace-minimax_1.check'
 LOG_FILE='/tmp/laplace-minimax_1.log'
@@ -29,7 +22,6 @@ set -eu -o pipefail
 # run the test
 #######################################################################
 echo "\nTest convergence of the mimimax algorithm ...\n"
-# ${TEST_PROG} > ${LOG_FILE}
 ${TEST_PROG} | tee ${LOG_FILE}
 
 #######################################################################
@@ -183,7 +175,7 @@ fi
 #######################################################################
 # do the check
 #######################################################################
-${CHECK_SHELL} ${CHECK_SCRIPT} ${LOG_FILE}
+bash ${CHECK_SCRIPT} ${LOG_FILE}
 
 #######################################################################
 # clean up
