@@ -3,9 +3,9 @@
 # This is the script for testing the laplace-minimax library by running the
 # test_laplace program and comparing the standard output to reference data.
 
-CHECK_SCRIPT='laplace-minimax_1.check'
-LOG_FILE='/tmp/laplace-minimax_1.log'
-TEST_PROG='./test_laplace_1'
+CHECK_SCRIPT='laplace-minimax_5.check'
+LOG_FILE='/tmp/laplace-minimax_5.log'
+TEST_PROG='./test_laplace_5'
 
 set -eu -o pipefail
 
