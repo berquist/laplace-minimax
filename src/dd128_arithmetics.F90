@@ -18,7 +18,7 @@
 !------------------------------------------------------------------------------!
 
  implicit none
- 
+
  real(8), intent(in)  :: dval1, dval2
  real(8), dimension(2), intent(out) :: ddsum
 
@@ -34,7 +34,7 @@ end subroutine dd128_quick_two_sum
 !------------------------------------------------------------------------------!
 
  implicit none
- 
+
  real(8), dimension(2), intent(inout) :: dval
  real(8)  :: dtmp
 
@@ -55,7 +55,7 @@ end subroutine dd128_quick_two_sum_assign
 !------------------------------------------------------------------------------!
 
   implicit none
-  
+
   real(8), intent(in)  :: dval1, dval2
   real(8), dimension(2), intent(out) :: ddsum
 
@@ -78,7 +78,7 @@ end subroutine dd128_quick_two_sum_assign
 !------------------------------------------------------------------------------!
 
   implicit none
-  
+
   real(8), intent(in)  :: dval1, dval2
   real(8), dimension(2), intent(out) :: ddsub
 
@@ -93,11 +93,11 @@ end subroutine dd128_quick_two_sum_assign
 !==============================================================================!
  subroutine dd128_add(ddadd,ddval1,ddval2)
 !------------------------------------------------------------------------------!
-! dd1 + dd2 
+! dd1 + dd2
 !------------------------------------------------------------------------------!
 
   implicit none
-  
+
   real(8), dimension(2), intent(in)  :: ddval1, ddval2
   real(8), dimension(2), intent(out) :: ddadd
 
@@ -117,11 +117,11 @@ end subroutine dd128_quick_two_sum_assign
 !==============================================================================!
  subroutine dd128_add_assign(ddval1,ddval2)
 !------------------------------------------------------------------------------!
-! dd1 = dd1 + dd2 
+! dd1 = dd1 + dd2
 !------------------------------------------------------------------------------!
 
   implicit none
-  
+
   real(8), dimension(2), intent(in)    :: ddval2
   real(8), dimension(2), intent(inout) :: ddval1
 
@@ -146,7 +146,7 @@ end subroutine dd128_quick_two_sum_assign
 !------------------------------------------------------------------------------!
 
   implicit none
-  
+
   real(8), intent(in)  :: dval1, dval2
   real(8), dimension(2), intent(out) :: ddfma
 
@@ -162,20 +162,20 @@ end subroutine dd128_quick_two_sum_assign
 !------------------------------------------------------------------------------!
 
   implicit none
-  
+
   real(8), intent(in)  :: dval1, dval2
   real(8), dimension(2), intent(out) :: ddmul
 
   real(8), dimension(2) :: ddsp1, ddsp2
 
   ddmul(1) = dval1*dval2
-  
+
   call dd128_split(ddsp1,dval1)
   call dd128_split(ddsp2,dval2)
 
   ddmul(2) = ( ( ddsp1(1)*ddsp2(1) - ddmul(1) ) &
               +  ddsp1(1)*ddsp2(2)  + ddsp1(2)*ddsp2(1) ) &
-              +  ddsp1(2)*ddsp2(2) 
+              +  ddsp1(2)*ddsp2(2)
 
  end subroutine dd128_two_prod
 !==============================================================================!
@@ -186,19 +186,19 @@ end subroutine dd128_quick_two_sum_assign
 !------------------------------------------------------------------------------!
 
   implicit none
-  
+
   real(8), intent(in)  :: dval1
   real(8), dimension(2), intent(out) :: ddmul
 
   real(8), dimension(2) :: ddsp1
 
   ddmul(1) = dval1*dval1
-  
+
   call dd128_split(ddsp1,dval1)
 
   ddmul(2) = ( ( ddsp1(1)*ddsp1(1) - ddmul(1) ) &
               +  ddsp1(1)*ddsp1(2) + ddsp1(1)*ddsp1(2) )         &
-              +  ddsp1(2)*ddsp1(2) 
+              +  ddsp1(2)*ddsp1(2)
 
  end subroutine dd128_two_sqr
 !==============================================================================!
@@ -219,7 +219,7 @@ end subroutine dd128_quick_two_sum_assign
    dtmp = dval*dsplit
    ddval(1) = dtmp-(dtmp-dval)
    ddval(2) = dval-ddval(1)
-   
+
  end subroutine dd128_split
 !==============================================================================!
 !==============================================================================!
@@ -229,7 +229,7 @@ end subroutine dd128_quick_two_sum_assign
 !------------------------------------------------------------------------------!
 
   implicit none
-  
+
   real(8), intent(in)  :: dval2
   real(8), dimension(2), intent(in)  :: ddval1
   real(8), dimension(2), intent(out) :: ddmul
@@ -346,7 +346,7 @@ end subroutine dd128_quick_two_sum_assign
 !
 !------------------------------------------------------------------------------!
   implicit none
-  
+
   real(8), dimension(2), intent(in)  :: ddval1, ddval2
   real(8), dimension(2), intent(out) :: ddsub
 
@@ -366,7 +366,7 @@ end subroutine dd128_quick_two_sum_assign
 !
 !------------------------------------------------------------------------------!
   implicit none
-  
+
   real(8), dimension(2), intent(in)  :: ddval2
   real(8), dimension(2), intent(out) :: ddval1
 
@@ -384,7 +384,7 @@ end subroutine dd128_quick_two_sum_assign
 !------------------------------------------------------------------------------!
 
   implicit none
-  
+
 ! input / output:
   real(8), intent(in)  :: dval
   real(8), dimension(2), intent(in)  :: ddval
@@ -403,11 +403,11 @@ end subroutine dd128_quick_two_sum_assign
   dt22 = (((ddt1(1)*ddb(1)-dt12)+ddt1(1)*ddb(2))+ddt1(2)*ddb(1))+ddt1(2)*ddb(2)
 
   ddt1(1) = ddval(1) - dt12
-  der = ddt1(1)-ddval(1) 
+  der = ddt1(1)-ddval(1)
   ddt1(2) = ((-dt12-der)+(ddval(1)-(ddt1(1)-der)))+ddval(2)-dt22
 
   dt2 = (ddt1(1)+ddt1(2))/dval
-  
+
   dddiv(1) = dt1+dt2
   dddiv(2) = dt2-(dddiv(1)-dt1)
 
@@ -419,7 +419,7 @@ end subroutine dd128_quick_two_sum_assign
 ! dd1 / dd2
 !------------------------------------------------------------------------------!
   implicit none
-  
+
   real(8), parameter :: d1 = 1.d0, d0 = 0.d0
 
   real(8), dimension(2), intent(in)  :: ddval1, ddval2
@@ -433,7 +433,7 @@ end subroutine dd128_quick_two_sum_assign
 
   ddtmp1(1) = dyval; ddtmp1(2) = d0
   call dd128_mul(ddtmp2,ddval2,ddtmp1)
-  
+
   call dd128_sub(ddtmp1,ddval1,ddtmp2)
 
   call dd128_two_prod(ddtmp2,dxval,ddtmp1(1))
@@ -449,7 +449,7 @@ end subroutine dd128_quick_two_sum_assign
 ! dd1 = dd1 / dd2
 !------------------------------------------------------------------------------!
   implicit none
-  
+
   real(8), parameter :: d1 = 1.d0, d0 = 0.d0
 
   real(8), dimension(2), intent(in)    :: ddval2
@@ -463,7 +463,7 @@ end subroutine dd128_quick_two_sum_assign
 
   ddtmp1(1) = dyval; ddtmp1(2) = d0
   call dd128_mul(ddtmp2,ddval2,ddtmp1)
-  
+
   call dd128_sub(ddtmp1,ddval1,ddtmp2)
 
   call dd128_two_prod(ddtmp2,dxval,ddtmp1(1))
@@ -665,7 +665,7 @@ end subroutine dd128_quick_two_sum_assign
 ! dde = exp(dd)
 !------------------------------------------------------------------------------!
   implicit none
-  
+
   integer, parameter :: maxiter = 1000
   real(8), parameter :: d1 = 1.d0, d0 = 0.d0
   real(8), parameter :: tolexp = 1.d-30
@@ -674,7 +674,7 @@ end subroutine dd128_quick_two_sum_assign
   real(8), dimension(2), intent(in)  :: ddval
   real(8), dimension(2), intent(out) :: ddexp
 
-  ! local: 
+  ! local:
   integer :: iscal, norder, iter
   real(8) :: dtmp, dxval
   real(8), dimension(2) :: ddtmp1, ddtmp2
@@ -694,13 +694,13 @@ end subroutine dd128_quick_two_sum_assign
   ! get order for scaling and squaring
   iscal = 1
   norder = 0
-  do 
+  do
    dtmp = dble(iscal)
    ddtmp1(1) = dtmp; ddtmp1(2) = d0
    if (dd128_gt(ddtmp1,ddval)) exit
    iscal = iscal*2
    norder = norder+1
-  end do 
+  end do
 
   ! for faster convergence of Taylor expansion (to be assessed)
   iscal = iscal*256

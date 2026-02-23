@@ -31,7 +31,7 @@ subroutine lap_numlap(errbnd,nlap,tolerr,rnge)
  integer :: ios, itmp1, itmp2
  logical :: found_token
  real(8) :: rlen, dtmp
- 
+
  if (locdbg) write(istdout,"(a)") chrdbg//"enter lap_numlap ..."
 
  ! get absolute path to data files
@@ -52,7 +52,7 @@ subroutine lap_numlap(errbnd,nlap,tolerr,rnge)
 
   line = adjustl(line)
   line = trim(line)
-  
+
   ! check for comment line
   if (line(1:4).ne."1_xk") cycle
 
@@ -90,6 +90,6 @@ subroutine lap_numlap(errbnd,nlap,tolerr,rnge)
     '          W A R N I N G    ','accuracy too strict:',tolerr,&
     ' not in the range of pre-tabulated values!',' Take ',errbnd(1),'instead!'
  end if
- 
+
 end subroutine lap_numlap
 !==============================================================================!

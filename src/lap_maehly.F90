@@ -60,14 +60,14 @@ subroutine lap_maehly(niter,xpts,&
    stpmx0(1) = stpmax
   else if (irt.eq.2) then
    stpmx0(1) = stpmax*(xpts(1,1)-rnge(1))
-  else 
+  else
    stpmx0(1) = stpmax*(xpts(1,irt-1)-xpts(1,irt-2))
   end if
   stpmx0(2) = d0
 
   ! find xpts by NR procedure
   iter_loop: do iter = 1, maxiter
- 
+
    ! compute value of functional and its gradient
    call lap_functional1(func,grad,xval,wghts,xpnts,nlap)
 
@@ -100,7 +100,7 @@ subroutine lap_maehly(niter,xpts,&
 
    ! save solution vector
    call dd128_sub_assign(xval,delx)
- 
+
    if (locdbg) write(istdout,*) chrdbg,iter,xval(1),func(1),grad(1),delx(1)
 
    converged = (dd128_lt(temp2,tolrs0))
@@ -143,8 +143,8 @@ subroutine lap_maehly(niter,xpts,&
  do jrt = 2,nxpts
   do irt = 1,jrt-1
    if (dd128_gt(xpts(1,irt),xpts(1,jrt))) then
-    dswap(1) = xpts(1,jrt) 
-    dswap(2) = xpts(2,jrt) 
+    dswap(1) = xpts(1,jrt)
+    dswap(2) = xpts(2,jrt)
     xpts(1,jrt) = xpts(1,irt)
     xpts(2,jrt) = xpts(2,irt)
     xpts(1,irt) = dswap(1)
@@ -212,7 +212,7 @@ subroutine lap_functional1(func,grad,xval,wghts,xpnts,nlap)
  call dd128_mul_doub(temp3,func,-d2)
 
  call dd128_div(grad,temp3,xval)
- 
+
  do ilap = 1, nlap
   temp2(1) = -xpnts(1,ilap)
   temp2(2) = -xpnts(2,ilap)
@@ -225,7 +225,7 @@ subroutine lap_functional1(func,grad,xval,wghts,xpnts,nlap)
 
   call dd128_mul(temp2,temp3,xpnts(1,ilap))
   call dd128_add_assign(grad,temp2)
-  
+
  end do
 
 end subroutine lap_functional1
@@ -239,7 +239,7 @@ subroutine lap_newton1(niter,xval,&
 ! Find extremum points in one dimension by Newton procedure.
 !
 !---------------------------------------------------------------------------------------!
- 
+
  implicit none
 
 #include "consts.h"
@@ -306,6 +306,6 @@ subroutine lap_newton1(niter,xval,&
   write(istdout,'(2a,1x,i3,1x,a,/)') chrdbg, "current step width:",delx(1)
   stop "Error"
  end if
-   
+
 end subroutine lap_newton1
 !==================================================================================================================================!

@@ -35,7 +35,7 @@ subroutine lap_rderror(errbnd,rnge,nlap)
  character(len=80) :: line
  character(len=512) :: rootdir, filerr
  real(8) :: rlen, dtmp
- 
+
  if (locdbg) write(istdout,"(a)") chrdbg//"enter lap_rderror ..."
 
  ! get absolute path to data files
@@ -48,7 +48,7 @@ subroutine lap_rderror(errbnd,rnge,nlap)
  ! prepare token for reading
  token(1:4) = '1_xk'
  write(token(5:6),'(I2.2)') nlap
- 
+
  open(unit=luinit,file=filerr,status='old',action='read')
 
  found_token = .false.
@@ -116,6 +116,6 @@ subroutine lap_rderror(errbnd,rnge,nlap)
  end do
 
  close(unit=luinit)
- 
+
 end subroutine lap_rderror
 !==============================================================================!

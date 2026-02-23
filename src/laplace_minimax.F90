@@ -4,7 +4,7 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
                            delta,afact,do_rmsd,do_init,do_nlap)
 !------------------------------------------------------------------------------!
 !
-! Routine computes the numerical Laplace transformation of the orbital energy 
+! Routine computes the numerical Laplace transformation of the orbital energy
 ! denominator:
 !
 !   1 / x = \sum_k  w_k * exp( -a_k * x )
@@ -13,22 +13,22 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
 ! The Newton-Maehly algorithm is used to find all extremum points. Please
 ! cite the following paper if you use the library:
 !
-! (1) A. Takatsuka et al., 
-!      The Journal of Chemical Physics 129, 044112 (2008); 
+! (1) A. Takatsuka et al.,
+!      The Journal of Chemical Physics 129, 044112 (2008);
 !       doi: 10.1063/1.2958921
 !
 ! (2) B. Helmich-Paris and L. Visscher,
 !      Journal of Computational Physics 321, 927 - 931 (2016);
 !       doi: 10.1016/j.jcp.2016.06.011
 !
-! 
+!
 !  variable             explanation
 !  --------             -----------
 !
-!   xpnts                (output) double precision array with 
+!   xpnts                (output) double precision array with
 !                          Laplace exponents (a_k)
 !
-!   wghts                (output) double presicion array with 
+!   wghts                (output) double presicion array with
 !                          Laplace weights   (w_k)
 !
 !   ymin                 (input) lower bound of orbital energy denominator
@@ -42,7 +42,7 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
 !
 !   iprint               (optional) print level
 !
-!   stepmx               (optional) maximum step length used for each of the 
+!   stepmx               (optional) maximum step length used for each of the
 !                           Newton type procedures
 !
 !   tolrng               (optional) tolerance threshold for the Newton-Maehly
@@ -85,7 +85,7 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
 ! constants:
  logical, parameter :: locdbg = .false.
  character(len=*), parameter :: chrdbg = 'laplace_minimax>'
- 
+
 ! input:
  real(8), intent(in) :: ymin, ymax
 
@@ -111,10 +111,10 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
  real(8) :: xpts(2,2*mxlap+1), xpnts2(2,mxlap), wghts2(2,mxlap), &
             func(2,2*mxlap+1), &
             xold(2,2*mxlap+1), xnew(2,2*mxlap+1), delx(2,2*mxlap+1), &
-            grad(2,2*mxlap+1), errbnd(2) 
+            grad(2,2*mxlap+1), errbnd(2)
 
 ! LV2023: jaco defined as allocatable instead of static to avoid compiler warnings
- real(8), allocatable :: jaco(:,:,:) 
+ real(8), allocatable :: jaco(:,:,:)
 
  allocate(jaco(2,2*mxlap+1,2*mxlap+1))
 
@@ -199,7 +199,7 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
  if (iand(iprnt0,1).eq.1) then
   write(istdout,'(a,2(1x,e12.3))')     '     range or orbital energy denominator:',ymin,ymax
  end if
- 
+
  ! numerical quadrature is done within bounds [1,R]
  rnge(1) = d1
  rnge(2) = ymax / ymin
@@ -217,7 +217,7 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
   write(istdout,'(a,1x,i2)') '             number of quadrature points:',nlap
  end if
 
- ! either start values for predefined boundaries from file 
+ ! either start values for predefined boundaries from file
  if (do_init0) then
   call lap_rddata(xpnts2,wghts2,rnge,nlap)
   call lap_rderror(errbnd,rnge,nlap)
@@ -242,7 +242,7 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
   write(istdout,*) chrdbg,"initial max. error:",errbnd(1:2)
   write(istdout,*) chrdbg,"initial exponents:"
   write(istdout,"(2(E55.40,1x))") xpnts2(1:2,1:nlap)
- 
+
   write(istdout,*) chrdbg,"inital weights:"
   write(istdout,"(2(E55.40,1x))") wghts2(1:2,1:nlap)
 
@@ -270,7 +270,7 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
   xpts(2,1)     = d0
   xpts(1,nxpts) = rnge(2)
   xpts(2,nxpts) = d0
- 
+
   ! optimize Laplace parameter
   call lap_paraopt(niter,wghts2,xpnts2,errbnd,&
                    ipiv,jaco,func,xold,xnew,delx,grad,&

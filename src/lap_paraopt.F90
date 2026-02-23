@@ -6,9 +6,9 @@ subroutine lap_paraopt(niter,weight,expon,error,&                 !out
 !----------------------------------------------------------------------------------------------------------------------------------!
 !
 ! optimize the Laplace exponents and weights with a
-! Newton-Raphson algorithm by finding the roots of 
+! Newton-Raphson algorithm by finding the roots of
 ! the set of equations:
-!  
+!
 !  n(x'_i,w_j,a_j) + n(x'_i+1,w_j,a_j) = 0
 !
 !----------------------------------------------------------------------------------------------------------------------------------!
@@ -63,7 +63,7 @@ subroutine lap_paraopt(niter,weight,expon,error,&                 !out
  end do
  xnew(1,nxpts) = error(1)
  xnew(2,nxpts) = error(2)
- 
+
  slope(1) = 999.d0
  slope(2) = d0
  stpmx0(1) = stpmax
@@ -90,7 +90,7 @@ subroutine lap_paraopt(niter,weight,expon,error,&                 !out
    write(istdout,"(2(E55.40,1x))") jaco
   end if
 
-  ! compute gradient of scalar functional 
+  ! compute gradient of scalar functional
   call dd128_gemv('t',nxpts,nxpts,alpha,jaco,nxpts,func,1,beta,grad,1)
 
   ! save negative functional for NR
@@ -100,7 +100,7 @@ subroutine lap_paraopt(niter,weight,expon,error,&                 !out
   enddo
 
   call dd128_ludcmp(jaco,nxpts,nxpts,ipiv,temp)
-  call dd128_lubksb(jaco,nxpts,nxpts,ipiv,delx) 
+  call dd128_lubksb(jaco,nxpts,nxpts,ipiv,delx)
 
   if (locdbg) then
    ! print solution vector
@@ -144,7 +144,7 @@ subroutine lap_paraopt(niter,weight,expon,error,&                 !out
 
    write(istdout,*) chrdbg,"new exponents:"
    write(istdout,"(2(E55.40,1x))") xnew(1:2,1:nlap)
-  
+
    write(istdout,*) chrdbg,"new weights:"
    write(istdout,"(2(E55.40,1x))") xnew(1:2,nlap+1:2*nlap)
   end if
@@ -161,12 +161,12 @@ subroutine lap_paraopt(niter,weight,expon,error,&                 !out
  do ilap = 1,nlap
   expon(1,ilap)  = xnew(1,ilap)
   expon(2,ilap)  = xnew(2,ilap)
-  weight(1,ilap) = xnew(1,nlap+ilap) 
-  weight(2,ilap) = xnew(2,nlap+ilap) 
+  weight(1,ilap) = xnew(1,nlap+ilap)
+  weight(2,ilap) = xnew(2,nlap+ilap)
  end do
  error(1) = xnew(1,nxpts)
  error(2) = xnew(2,nxpts)
- 
+
  niter = iter
 
  if (locdbg.or. .not.converged) then
@@ -180,7 +180,7 @@ subroutine lap_paraopt(niter,weight,expon,error,&                 !out
   write(istdout,*) "within", niter," iterations!"
 
   write(istdout,*) "new exponents:"
-  write(istdout,"(2(E55.40,1x))") expon 
+  write(istdout,"(2(E55.40,1x))") expon
 
   write(istdout,*) "new weights:"
   write(istdout,"(2(E55.40,1x))") weight
@@ -217,7 +217,7 @@ subroutine lap_lnsrch(check,xnew,func,fval,&
 ! output:
  logical, intent(out) :: check
  real(8), intent(out) :: fval(2), xnew(2,ndim), func(2,ndim)
- 
+
 ! local:
  integer :: iter, ilap
  real(8), dimension(2) :: alam, alam2, alamin, aval, bval, rhs1, rhs2, &
@@ -247,7 +247,7 @@ subroutine lap_lnsrch(check,xnew,func,fval,&
  do iter = 1, maxiter
 
   if (locdbg) write(istdout,*) chrdbg,iter,alam,fval,fval0+afact*alam*slope
- 
+
   ! compute new parameter
   do ilap = 1,ndim
    call dd128_mul(temp,alam,delx(1,ilap))
@@ -327,7 +327,7 @@ subroutine lap_lnsrch(check,xnew,func,fval,&
       lambda(2) = -lambda(2)
      end if
     end if
-    
+
     call dd128_mul_doub(temp,alam,dp5)
     if (dd128_gt(lambda,temp)) then
      lambda(1) = temp(1)

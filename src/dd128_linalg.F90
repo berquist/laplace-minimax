@@ -39,8 +39,8 @@ subroutine dd128_copy(n,ddx,incx,ddy,incy)
   if (n.ge.7) then
    mp1 = m + 1
    do i = mp1,n,7
-    ddy(1,i)   = ddx(1,i) 
-    ddy(2,i)   = ddx(2,i) 
+    ddy(1,i)   = ddx(1,i)
+    ddy(2,i)   = ddx(2,i)
     ddy(1,i+1) = ddx(1,i+1)
     ddy(2,i+1) = ddx(2,i+1)
     ddy(1,i+2) = ddx(1,i+2)
@@ -418,19 +418,19 @@ subroutine dd128_gemv(trans,m,n,alpha,dda,lda,ddx,incx,beta,ddy,incy)
 end subroutine dd128_gemv
 !==============================================================================!
 !==============================================================================!
-subroutine dd128_lubksb(a,n,np,indx,b) 
+subroutine dd128_lubksb(a,n,np,indx,b)
 !------------------------------------------------------------------------------!
-! solves the set of n linear equations a â· x = b. here a is input
-! not as the matrix a but rather as its lu decomposition, determined 
-! by the routine ludcmp. indx is input as the permutation vector returned 
-! by ludcmp. b(1:n) is input as the right-hand side vector b, and returns 
-! with the solution vector x. a, n, np, and indx are not modified by this 
-! routine and can be left in place for successive calls with different 
-! right-hand sides b. this routine takes into account the possibility that 
-! b will begin with many zero elements, so it is efficient for use in matrix 
+! solves the set of n linear equations a * x = b. here a is input
+! not as the matrix a but rather as its lu decomposition, determined
+! by the routine ludcmp. indx is input as the permutation vector returned
+! by ludcmp. b(1:n) is input as the right-hand side vector b, and returns
+! with the solution vector x. a, n, np, and indx are not modified by this
+! routine and can be left in place for successive calls with different
+! right-hand sides b. this routine takes into account the possibility that
+! b will begin with many zero elements, so it is efficient for use in matrix
 ! inversion.
 !------------------------------------------------------------------------------!
- 
+
  implicit none
 
 ! parameter:
@@ -447,30 +447,30 @@ subroutine dd128_lubksb(a,n,np,indx,b)
  real(8), intent(inout) :: b(2,n)
 
 ! local:
- integer :: i,ii,j,ll 
+ integer :: i,ii,j,ll
  real(8),dimension(2) :: sum, temp
 
  ii=0
  do i=1,n
-  ll=indx(i) 
+  ll=indx(i)
   sum(1) = b(1,ll); sum(2) = b(2,ll)
   b(1,ll)=b(1,i); b(2,ll)=b(2,i)
   if (ii.ne.0)then
- !when ii is set to a positive value, 
- !it will become the in- dex of the first nonvanishing element of b. 
- ! we now do the forward substitution, equation (2.3.6). 
+ !when ii is set to a positive value,
+ !it will become the in- dex of the first nonvanishing element of b.
+ ! we now do the forward substitution, equation (2.3.6).
  ! the only new wrinkle is to unscramble the permutation as we go.
-   do j=ii,i-1 
+   do j=ii,i-1
     call dd128_mul(temp,a(1,i,j),b(1,j))
     call dd128_sub_assign(sum,temp)
    end do
   else if (sum(1).ne.d0) then
-   ii=i 
+   ii=i
   endif
   b(1,i) = sum(1); b(2,i) = sum(2)
  enddo
 
- do i=n,1,-1 
+ do i=n,1,-1
   sum(1) = b(1,i); sum(2) = b(2,i)
   do j=i+1,n
    call dd128_mul(temp,a(1,i,j),b(1,j))
@@ -484,20 +484,20 @@ end subroutine dd128_lubksb
 !==============================================================================!
 subroutine dd128_ludcmp(a,n,np,indx,d)
 !------------------------------------------------------------------------------!
-! 
+!
 ! perform a LU decompostion of square matrix a stored as
-! 
+!
 !  DOUBLE DOUBLE PRECISION array
 !
 ! BHP, winter 2016
 !
-!  Given a matrix a(1:n,1:n), with physical dimension np by np, 
-!  this routine replaces it by the LU decomposition of a rowwise permutation 
-!  of itself. a and n are input. a is output, arranged as in equation (2.3.14) 
-!  above; indx(1:n) is an output vector that records the row permutation 
-!  effected by the partial pivoting; d is output as Â±1 depending on whether
-!  the number of row interchanges was even or odd, respectively. 
-!  This routine is used in combination with lubksb to solve linear 
+!  Given a matrix a(1:n,1:n), with physical dimension np by np,
+!  this routine replaces it by the LU decomposition of a rowwise permutation
+!  of itself. a and n are input. a is output, arranged as in equation (2.3.14)
+!  above; indx(1:n) is an output vector that records the row permutation
+!  effected by the partial pivoting; d is output as +/- 1 depending on whether
+!  the number of row interchanges was even or odd, respectively.
+!  This routine is used in combination with lubksb to solve linear
 !  equations or invert a matrix.
 !
 !------------------------------------------------------------------------------!
@@ -534,7 +534,7 @@ subroutine dd128_ludcmp(a,n,np,indx,d)
   do j=1,n
    if ( abs(a(1,i,j)).gt.aamax(1) .or. &
        (abs(a(1,i,j)).eq.aamax(1) .and. abs(a(2,i,j)).gt.aamax(2))) then
-    aamax(1)=abs(a(1,i,j)); aamax(2)=abs(a(2,i,j)) 
+    aamax(1)=abs(a(1,i,j)); aamax(2)=abs(a(2,i,j))
    end if
   end do
   if (aamax(1).eq.d0) then
@@ -544,7 +544,7 @@ subroutine dd128_ludcmp(a,n,np,indx,d)
   call dd128_div(vv(1,i),ddtmp,aamax)
  end do
  do j=1,n
-  do i=1,j-1 
+  do i=1,j-1
    sum(1) = a(1,i,j); sum(2) = a(2,i,j)
    do k=1,i-1
     call dd128_mul(ddtmp,a(1,i,k),a(1,k,j))
@@ -553,7 +553,7 @@ subroutine dd128_ludcmp(a,n,np,indx,d)
    a(1,i,j) = sum(1); a(2,i,j) = sum(2)
   enddo
   aamax(1) = d0; aamax(2) = d0
-  do i=j,n 
+  do i=j,n
    sum(1) = a(1,i,j); sum(2) = a(2,i,j)
    do k=1,j-1
     call dd128_mul(ddtmp,a(1,i,k),a(1,k,j))
@@ -568,7 +568,7 @@ subroutine dd128_ludcmp(a,n,np,indx,d)
    endif
   enddo
   if (j.ne.imax)then
-   do k=1,n 
+   do k=1,n
     dum(1) = a(1,imax,k); dum(2) = a(2,imax,k)
     a(1,imax,k)=a(1,j,k); a(2,imax,k)=a(2,j,k)
     a(1,j,k) = dum(1); a(2,j,k) = dum(2)
@@ -576,16 +576,16 @@ subroutine dd128_ludcmp(a,n,np,indx,d)
    d=-d
    vv(1,imax) = vv(1,j); vv(2,imax) = vv(2,j)
   endif
-  indx(j)=imax 
+  indx(j)=imax
   if (a(1,j,j).eq.d0) then
    a(1,j,j)=tiny; a(2,j,j) = d0
   end if
 !If the pivot element is zero the matrix is singular (at least to the precision of the al- gorithm). For some applications on singular matrices, it is desirable to substitute TINY for zero.
 !Sample page from NUMERICAL RECIPES IN FORTRAN 77: THE ART OF SCIENTIFIC COMPUTING (ISBN 0-521-43064-X)
-  if(j.ne.n) then 
+  if(j.ne.n) then
    ddtmp(1) = d1; ddtmp(2) = d0
    call dd128_div(dum,ddtmp,a(1,j,j))
-   do i=j+1,n 
+   do i=j+1,n
     call dd128_mul_assign(a(1,i,j),dum)
    enddo
   endif
@@ -632,7 +632,7 @@ subroutine dd128_nrm2(ddnrm2,n,x,incx)
  logical :: dd128_lt
 
  if (n.lt.1 .or. incx.lt.1) then
-  ddnrm2(1) = zero; ddnrm2(2) = zero 
+  ddnrm2(1) = zero; ddnrm2(2) = zero
  else if (n.eq.1) then
   ddnrm2(1) = abs(x(1,1)); ddnrm2(2) = abs(x(2,1))
  else
@@ -664,18 +664,18 @@ end subroutine dd128_nrm2
 !
 !  =========== DOCUMENTATION ===========
 !
-! Online html documentation available at 
-!            http://www.netlib.org/lapack/explore-html/ 
+! Online html documentation available at
+!            http://www.netlib.org/lapack/explore-html/
 !
 !  Definition:
 !  ===========
 !
 !       LOGICAL FUNCTION LSAME(CA,CB)
-! 
+!
 !       .. Scalar Arguments ..
 !       CHARACTER CA,CB
 !       ..
-!  
+!
 !
 !> \par Purpose:
 !  =============
@@ -703,10 +703,10 @@ end subroutine dd128_nrm2
 !  Authors:
 !  ========
 !
-!> \author Univ. of Tennessee 
-!> \author Univ. of California Berkeley 
-!> \author Univ. of Colorado Denver 
-!> \author NAG Ltd. 
+!> \author Univ. of Tennessee
+!> \author Univ. of California Berkeley
+!> \author Univ. of Colorado Denver
+!> \author NAG Ltd.
 !
 !> \date November 2011
 !
@@ -790,19 +790,19 @@ end subroutine dd128_nrm2
 !
 !  =========== DOCUMENTATION ===========
 !
-! Online html documentation available at 
-!            http://www.netlib.org/lapack/explore-html/ 
+! Online html documentation available at
+!            http://www.netlib.org/lapack/explore-html/
 !
 !  Definition:
 !  ===========
 !
 !       SUBROUTINE XERBLA( SRNAME, INFO )
-! 
+!
 !       .. Scalar Arguments ..
 !       CHARACTER*(*)      SRNAME
 !       INTEGER            INFO
 !       ..
-!  
+!
 !
 !> \par Purpose:
 !  =============
@@ -836,10 +836,10 @@ end subroutine dd128_nrm2
 !  Authors:
 !  ========
 !
-!> \author Univ. of Tennessee 
-!> \author Univ. of California Berkeley 
-!> \author Univ. of Colorado Denver 
-!> \author NAG Ltd. 
+!> \author Univ. of Tennessee
+!> \author Univ. of California Berkeley
+!> \author Univ. of Colorado Denver
+!> \author NAG Ltd.
 !
 !> \date November 2011
 !
