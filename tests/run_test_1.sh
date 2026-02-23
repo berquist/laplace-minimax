@@ -1,10 +1,10 @@
 #!/bin/bash
 #
-# This is the script for testing 
+# This is the script for testing
 #
-#    laplace-minimax.a 
+#    laplace-minimax.a
 #
-#       by running 
+#       by running
 #
 #      test_laplace
 #
@@ -12,11 +12,11 @@
 # (and hope it is not the old Bourne shell, which will not work)
 #
 if [ -x /bin/ksh ]; then
-   CHECK_SHELL='/bin/ksh'
+    CHECK_SHELL='/bin/ksh'
 elif [ -x /bin/bash ]; then
-   CHECK_SHELL='/bin/bash'
+    CHECK_SHELL='/bin/bash'
 else
-   CHECK_SHELL='/bin/sh'
+    CHECK_SHELL='/bin/sh'
 fi
 
 CHECK_SCRIPT='laplace-minimax_1.check'
@@ -28,15 +28,15 @@ set -eu -o pipefail
 #######################################################################
 # run the test
 #######################################################################
- echo "\nTest convergence of the mimimax algorithm ...\n"
+echo "\nTest convergence of the mimimax algorithm ...\n"
 # ${TEST_PROG} > ${LOG_FILE}
- ${TEST_PROG} | tee ${LOG_FILE}
+${TEST_PROG} | tee ${LOG_FILE}
 
 #######################################################################
 #  CHECK SCRIPT
 #######################################################################
-echo "" > "${CHECK_SCRIPT}"
-cat >> "${CHECK_SCRIPT}" <<'%EOF%'
+echo "" >"${CHECK_SCRIPT}"
+cat >>"${CHECK_SCRIPT}" <<'%EOF%'
 log=$1
 
 if [ `uname` = Linux ]; then
@@ -185,9 +185,8 @@ fi
 #######################################################################
 ${CHECK_SHELL} ${CHECK_SCRIPT} ${LOG_FILE}
 
-
 #######################################################################
 # clean up
 #######################################################################
 
- /bin/rm -f ${CHECK_SCRIPT} ${LOG_FILE}
+/bin/rm -f ${CHECK_SCRIPT} ${LOG_FILE}
