@@ -2,3 +2,5 @@
 de9b6f7f44ebd0b756f27adb24cf044b72a02f9d
 # Apply shfmt fixes
 01afc100d2c89bdb946ee0fe262f98f781a6ab58
+# Fix trailing whitespace and EOF with pre-commit
+0ec47ffff4c6595012c905071028d8abd1f508d0
