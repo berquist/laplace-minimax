@@ -21,7 +21,7 @@ set -eu -o pipefail
 #######################################################################
 # run the test
 #######################################################################
-echo "\nTest convergence of the mimimax algorithm ...\n"
+printf "\nTest convergence of the mimimax algorithm ...\n"
 ${TEST_PROG} | tee ${LOG_FILE}
 
 #######################################################################
