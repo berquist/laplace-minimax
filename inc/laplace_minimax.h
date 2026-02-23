@@ -1,3 +1,4 @@
+!-*-mode : f90; -*-
 !==============================================================================!
  interface
   subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&

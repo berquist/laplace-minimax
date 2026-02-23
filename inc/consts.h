@@ -1,3 +1,4 @@
+!-*-mode : f90; -*-
 !     unit number for input / output
       integer, parameter :: istderr = 0
       integer, parameter :: istdin  = 5
