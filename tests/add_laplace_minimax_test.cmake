@@ -15,5 +15,9 @@ macro(add_laplace_minimax_test NUM)
       ${BASH_PROGRAM}
       ${PROJECT_SOURCE_DIR}/tests/run_test_${NUM}.sh
     )
+    set_tests_properties(
+      test_laplace-minimax_${NUM}
+      PROPERTIES ENVIRONMENT LAPLACE_ROOT=${CMAKE_INSTALL_PREFIX}
+    )
   endif(BASH_PROGRAM)
 endmacro()
