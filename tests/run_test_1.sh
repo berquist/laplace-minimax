@@ -1,16 +1,7 @@
 #!/bin/bash
 #
-# This is the script for testing
-#
-#    laplace-minimax.a
-#
-#       by running
-#
-#      test_laplace
-#
-# For the .check file ksh or bash is preferred, otherwise use sh
-# (and hope it is not the old Bourne shell, which will not work)
-#
+# This is the script for testing the laplace-minimax library by running the
+# test_laplace program and comparing the standard output to reference data.
 
 CHECK_SCRIPT='laplace-minimax_1.check'
 LOG_FILE='/tmp/laplace-minimax_1.log'
@@ -21,7 +12,7 @@ set -eu -o pipefail
 #######################################################################
 # run the test
 #######################################################################
-printf "\nTest convergence of the mimimax algorithm ...\n"
+printf "\nTest convergence of the minimax algorithm ...\n"
 ${TEST_PROG} | tee ${LOG_FILE}
 
 #######################################################################
