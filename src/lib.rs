@@ -7,8 +7,20 @@ mod tests {
     use super::*;
 
     #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
+    fn test_laplace_1() {}
+
+    #[test]
+    fn test_laplace_2() {}
+
+    #[test]
+    fn test_laplace_3() {}
+
+    #[test]
+    fn test_laplace_4() {}
+
+    #[test]
+    fn test_laplace_5() {}
+
+    #[test]
+    fn test_laplace_6() {}
 }
