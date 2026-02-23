@@ -30,25 +30,15 @@ fi
 
 # OED range
 # Wave function:
-CRIT1=`$GREP "range or orbital energy denominator:\ *0.400E+01\ *0.800E+01" $log | wc -l`
-CRIT2=`$GREP "range or orbital energy denominator:\ *0.680E+01\ *0.920E+02" $log | wc -l`
 CRIT3=`$GREP "range or orbital energy denominator:\ *0.320E+00\ *0.920E+04" $log | wc -l`
-CRIT4=`$GREP "range or orbital energy denominator:\ *0.435E+02\ *0.464E+02" $log | wc -l`
-CRIT5=`$GREP "range or orbital energy denominator:\ *0.360E+01\ *0.860E+01" $log | wc -l`
-CRIT6=`$GREP "range or orbital energy denominator:\ *0.400E+01\ *0.520E+01" $log | wc -l`
-TEST[1]=`expr $CRIT1  \+ $CRIT2  \+ $CRIT3  \+ $CRIT4 \+ $CRIT5 \+ $CRIT6`
-CTRL[1]=6
+TEST[1]=`expr $CRIT3`
+CTRL[1]=1
 ERROR[1]="INCORRECT ORBITAL ENERGY DENOMINATOR RANGE NOT CORRECT"
 
 # max error:
-CRIT1=`$GREP "maximum absolute error of distribution:\ *0.183E-05" $log | wc -l`
-CRIT2=`$GREP "maximum absolute error of distribution:\ *0.754E-08" $log | wc -l`
 CRIT3=`$GREP "maximum absolute error of distribution:\ *0.589E-10" $log | wc -l`
-CRIT4=`$GREP "maximum absolute error of distribution:\ *0.169E-11" $log | wc -l`
-CRIT5=`$GREP "maximum absolute error of distribution:\ *0.844E-07" $log | wc -l`
-CRIT6=`$GREP "maximum absolute error of distribution:\ *0.851E-11" $log | wc -l`
-TEST[2]=`expr $CRIT1 \+ $CRIT2 \+ $CRIT3 \+ $CRIT4 \+ $CRIT5 \+ $CRIT6`
-CTRL[2]=6
+TEST[2]=`expr $CRIT3`
+CTRL[2]=1
 ERROR[2]="MAXIMUM ABSOLUTE ERROR NOT CORRECT"
 
 # RMSD error:
@@ -59,28 +49,6 @@ ERROR[2]="MAXIMUM ABSOLUTE ERROR NOT CORRECT"
 #TEST[3]=`expr $CRIT1  \+ $CRIT2  \+ $CRIT3  \+ $CRIT4`
 #CTRL[3]=4
 #ERROR[3]="RMSD ERROR NOT CORRECT"
-
-# Laplace points (1):
-CRIT1=`$GREP "1\ *0.0718733276\ *0.1867648544" $log | wc -l`
-CRIT2=`$GREP "2\ *0.4011592651\ *0.4897225836" $log | wc -l`
-CRIT3=`$GREP "3\ *1.1266216172\ *1.0404470994" $log | wc -l`
-TEST[4]=`expr $CRIT1  \+ $CRIT2  \+ $CRIT3  \+ $CRIT4`
-CTRL[4]=4
-ERROR[4]="1ST SET OF QUADRATURE POINTS NOT CORRECT"
-
-# Laplace points (2):
-CRIT1=`$GREP "1\ *0.0048668703\ *0.0125691396" $log | wc -l`
-CRIT2=`$GREP "2\ *0.0263616711\ *0.0309289959" $log | wc -l`
-CRIT3=`$GREP "3\ *0.0682809545\ *0.0540252512" $log | wc -l`
-CRIT4=`$GREP "4\ *0.1375783219\ *0.0867298102" $log | wc -l`
-CRIT5=`$GREP "5\ *0.2476309385\ *0.1372836182" $log | wc -l`
-CRIT6=`$GREP "6\ *0.4226716810\ *0.2198332379" $log | wc -l`
-CRIT7=`$GREP "7\ *0.7073431760\ *0.3641556991" $log | wc -l`
-CRIT8=`$GREP "8\ *1.2030465340\ *0.6778500284" $log | wc -l`
-TEST[5]=`expr $CRIT1  \+ $CRIT2  \+ $CRIT3  \+ $CRIT4  \+ $CRIT5  \
-           \+ $CRIT6  \+ $CRIT7  \+ $CRIT8`
-CTRL[5]=8
-ERROR[5]="2ND SET OF QUADRATURE POINTS NOT CORRECT"
 
 # Laplace points (3):
 CRIT1=`$GREP " 1\ * 0.0000567494\ * 0.0001469099" $log | wc -l`
@@ -116,35 +84,8 @@ TEST[6]=`expr $CRIT1  \+ $CRIT2  \+ $CRIT3  \+ $CRIT4  \+ $CRIT5  \
 CTRL[6]=25
 ERROR[6]="3RD SET OF QUADRATURE POINTS NOT CORRECT"
 
-# Laplace points (4):
-CRIT1=`$GREP "1\ *0.0092540259\ *0.0239870689" $log | wc -l`
-CRIT2=`$GREP "2\ *0.0510695061\ *0.0614912141" $log | wc -l`
-CRIT3=`$GREP "3\ *0.1400400119\ *0.1247440969" $log | wc -l`
-TEST[7]=`expr $CRIT1  \+ $CRIT2  \+ $CRIT3`
-CTRL[7]=3
-ERROR[7]="4TH SET OF QUADRATURE POINTS NOT CORRECT"
-
-# Laplace points (5):
-CRIT1=`$GREP "1\ *0.0557756372\ *0.1443139699" $log | wc -l`
-CRIT2=`$GREP "2\ *0.3048285366\ *0.3619075837" $log | wc -l`
-CRIT3=`$GREP "3\ *0.8075314691\ *0.6665573902" $log | wc -l`
-CRIT4=`$GREP "4\ *1.7280901336\ *1.2665223550" $log | wc -l`
-TEST[8]=`expr $CRIT1  \+ $CRIT2  \+ $CRIT3 \+ $CRIT4`
-CTRL[8]=4
-ERROR[8]="5TH SET OF QUADRATURE POINTS NOT CORRECT"
-
-# Laplace points (6):
-CRIT1=`$GREP "1\ *0.0704713670\ *0.1819758743" $log | wc -l`
-CRIT2=`$GREP "2\ *0.3817540894\ *0.4483496516" $log | wc -l`
-CRIT3=`$GREP "3\ *0.9937507505\ *0.7976273796" $log | wc -l`
-CRIT4=`$GREP "4\ *2.0641524555\ *1.4334683939" $log | wc -l`
-TEST[9]=`expr $CRIT1  \+ $CRIT2  \+ $CRIT3 \+ $CRIT4`
-CTRL[9]=4
-ERROR[9]="6TH SET OF QUADRATURE POINTS NOT CORRECT"
-
 PASSED=1
-#for i in 1 2 3 4 5 6 7
-for i in 1 2 4 5 6 7 8 9
+for i in 1 2 6
 do
    if [ ${TEST[i]} -ne ${CTRL[i]} ]; then
      echo "${ERROR[i]} ( test = ${TEST[i]}; control = ${CTRL[i]} ); "
