@@ -55,7 +55,7 @@ subroutine laplace_minimax(errmax,xpnts,wghts,nlap,ymin,ymax,&
 !   tolerr               (optional) tolerance threshold for the maximum quadrature
 !                           error obtained by the minimax algorithm
 !
-!   delta                (optional) shift parameter for initializating the next
+!   delta                (optional) shift parameter for initializing the next
 !                           extremum point to be determined by Newton-Maehly
 !
 !   afact                (optional) factor for the line search algorithm used
