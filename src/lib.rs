@@ -97,6 +97,24 @@ impl LaplaceMinimaxInput {
     }
 }
 
+/// Routine computes the numerical Laplace transformation of the orbital energy
+/// denominator:
+///
+///   1 / x = \sum_k  w_k * exp( -a_k * x )
+///
+/// The Remez algorithm is employed to compute the minimax solution.
+/// The Newton-Maehly algorithm is used to find all extremum points. Please
+/// cite the following paper if you use the library:
+///
+/// (1) A. Takatsuka et al.,
+///      The Journal of Chemical Physics 129, 044112 (2008);
+///       doi: 10.1063/1.2958921
+///
+/// (2) B. Helmich-Paris and L. Visscher,
+///      Journal of Computational Physics 321, 927 - 931 (2016);
+///       doi: 10.1016/j.jcp.2016.06.011
+fn laplace_minimax(input: &LaplaceMinimaxInput) {}
+
 #[cfg(test)]
 mod tests {
     use super::*;
